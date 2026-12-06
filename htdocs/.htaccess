@@ -1,0 +1,21 @@
+# Force HTTPS on InfinityFree hosting
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Default UTF-8 charset
+AddDefaultCharset UTF-8
+
+# Custom 404 Error Page
+ErrorDocument 404 /404.html
+
+# Prevent directory browsing
+Options -Indexes
+
+# Basic security headers (applied when mod_headers is enabled)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
