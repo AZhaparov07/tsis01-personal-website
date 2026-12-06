@@ -1,0 +1,27 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam actorStyle awesome
+
+actor "Visitor (Faculty / Recruiter / Peer)" as Visitor
+
+rectangle "Personal Portfolio Website (HTTPS)" {
+  usecase "UC-01: Switch Language (KZ / RU / EN)" as UC1
+  usecase "UC-02: View Profile & Education Timeline" as UC2
+  usecase "UC-03: Filter Academic Coursework" as UC3
+  usecase "UC-04: Inspect Projects & External Profiles" as UC4
+  usecase "UC-05: Review Interests & Career Plans" as UC5
+  usecase "UC-06: Toggle Light / Dark Theme" as UC6
+  usecase "UC-07: Validate & Copy Inquiry Message" as UC7
+  usecase "UC-08: Read Privacy Statement" as UC8
+}
+
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Visitor --> UC6
+Visitor --> UC7
+Visitor --> UC8
+@enduml

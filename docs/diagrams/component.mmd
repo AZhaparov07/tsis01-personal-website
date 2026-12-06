@@ -1,0 +1,25 @@
+flowchart TB
+    Browser["Client Browser (Desktop / Mobile)"]
+    Host["InfinityFree Apache Server (.htaccess HTTPS + 404)"]
+
+    subgraph Frontend["Static Client Architecture (htdocs/)"]
+        HTML["index.html & 404.html\nSemantic HTML5 + ARIA"]
+        CSS["css/styles.css\nResponsive Grid + Theme Tokens"]
+        I18N["js/i18n.js\nTrilingual Dictionary (kk / ru / en)"]
+        CTRL["js/main.js\nDOM Controller, Filters, Validator"]
+        ASSETS["assets/\nprofile.jpg (EXIF-free) + favicon.svg"]
+    end
+
+    Storage[("Browser localStorage\naz_lang, az_theme")]
+    External["External Profiles\nGitHub & LinkedIn (noopener)"]
+
+    Browser <-->|HTTPS / TLS| Host
+    Host --> HTML
+    Host --> CSS
+    Host --> I18N
+    Host --> CTRL
+    Host --> ASSETS
+    CTRL -->|Reads translations| I18N
+    CTRL -->|Updates textContent & lang| HTML
+    CTRL <-->|try/catch persistence| Storage
+    HTML -->|Outbound safe links| External

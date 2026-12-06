@@ -1,0 +1,22 @@
+flowchart LR
+    Visitor((Visitor / Recruiter / TA))
+
+    subgraph Portfolio["Personal Portfolio Web App (HTTPS / InfinityFree)"]
+        UC1([UC-01: Switch Language KZ / RU / EN])
+        UC2([UC-02: Browse Bio & Education Timeline])
+        UC3([UC-03: Filter Academic Coursework])
+        UC4([UC-04: Inspect Projects & GitHub Links])
+        UC5([UC-05: Review Interests & Career Plans])
+        UC6([UC-06: Toggle Light / Dark Theme])
+        UC7([UC-07: Validate & Copy Contact Inquiry])
+        UC8([UC-08: Read Privacy Statement])
+    end
+
+    Visitor --> UC1
+    Visitor --> UC2
+    Visitor --> UC3
+    Visitor --> UC4
+    Visitor --> UC5
+    Visitor --> UC6
+    Visitor --> UC7
+    Visitor --> UC8

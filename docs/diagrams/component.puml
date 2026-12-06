@@ -1,0 +1,35 @@
+@startuml
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+node "InfinityFree Apache Hosting" {
+  artifact ".htaccess\n(HTTPS 301, UTF-8, 404)" as htaccess
+  package "htdocs/ Static Bundle" {
+    component "index.html & 404.html\n(Semantic HTML5 + ARIA)" as html
+    component "css/styles.css\n(Responsive + Light/Dark)" as css
+    component "js/i18n.js\n(Trilingual Store: kk/ru/en)" as i18n
+    component "js/main.js\n(State, Filter, Validator)" as main
+    component "assets/\n(profile.jpg, favicon.svg)" as assets
+  }
+}
+
+node "User Browser (Desktop / Mobile)" {
+  database "localStorage\n(az_lang, az_theme)" as storage
+  component "Clipboard API\n(Safe Copy / Fallback)" as clip
+}
+
+cloud "External Links (noopener)" {
+  component "GitHub (AZhaparov07)" as gh
+  component "LinkedIn Profile" as li
+}
+
+htaccess --> html : serves over HTTPS
+html --> css : styles
+html --> assets : loads media
+main --> i18n : reads kk/ru/en strings
+main --> html : updates textContent & DOM
+main <--> storage : persists prefs (try/catch)
+main --> clip : copies validated message
+html ..> gh : opens in new tab
+html ..> li : opens in new tab
+@enduml
